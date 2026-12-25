@@ -1,0 +1,29 @@
+//@version=5
+indicator("BOS Bridge Webhook Alert Template", overlay=true)
+
+// Configure your TradingView Alert Webhook URL to: https://bos-bridge.co.ke
+// Paste your WebhookSecret from your Developer API Pro dashboard below:
+webhookSecret = input.string("YOUR_WEBHOOK_SECRET", "BOS Bridge Webhook Secret")
+riskReward    = input.float(2.0, "Target Risk-to-Reward", step=0.1)
+
+emaFast = ta.ema(close, 21)
+emaSlow = ta.ema(close, 50)
+atrVal  = ta.atr(14)
+
+bullSignal = ta.crossover(emaFast, emaSlow)
+bearSignal = ta.crossunder(emaFast, emaSlow)
+
+if bullSignal
+    sl = close - (atrVal * 1.5)
+    tp = close + ((close - sl) * riskReward)
+    payload = '{"secret":"' + webhookSecret + '","strategy":"tv_bos_swing","action":"BUY","ticker":"' + syminfo.ticker + '","interval":"' + timeframe.period + '","price":' + str.tostring(close) + ',"stop":' + str.tostring(sl) + ',"target":' + str.tostring(tp) + ',"comment":"TradingView Bullish BOS"}'
+    alert(payload, alert.freq_once_per_bar_close)
+
+if bearSignal
+    sl = close + (atrVal * 1.5)
+    tp = close - ((sl - close) * riskReward)
+    payload = '{"secret":"' + webhookSecret + '","strategy":"tv_bos_swing","action":"SELL","ticker":"' + syminfo.ticker + '","interval":"' + timeframe.period + '","price":' + str.tostring(close) + ',"stop":' + str.tostring(sl) + ',"target":' + str.tostring(tp) + ',"comment":"TradingView Bearish BOS"}'
+    alert(payload, alert.freq_once_per_bar_close)
+
+plot(emaFast, color=color.teal, title="EMA 21")
+plot(emaSlow, color=color.orange, title="EMA 50")
