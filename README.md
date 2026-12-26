@@ -34,7 +34,7 @@ HEADERS = {"X-API-Key": API_KEY}
 stats = requests.get(f"{BASE_URL}/api/public/stats", timeout=10).json()
 print("Track Record:", stats)
 
-# 2. Fetch currently active positions (API Pro \$49/30d)
+# 2. Fetch currently active positions (API Pro $49/30d)
 active = requests.get(f"{BASE_URL}/api/v1/signals/active", headers=HEADERS, timeout=10).json()
 print("Active Signals:", active)
 ```
@@ -48,6 +48,13 @@ Full runnable examples are included in [`examples/python_client.py`](examples/py
 1. **Create an Account ($0 3-Day Free Trial):** Sign up at [bos-bridge.co.ke/signup](https://bos-bridge.co.ke).
 2. **Connect MT4 or MT5 in 2 Minutes:** Follow [`guides/MT4_MT5_SETUP.md`](guides/MT4_MT5_SETUP.md) or view the [Live Interactive Docs](https://bos-bridge.co.ke).
 3. **Developer API Pro ($49 / 30 Days):** Unlock `/api/v1/*` REST endpoints (`300 req/min`), custom TradingView `POST /tv` webhook routing, and multi-account keys.
+
+
+---
+
+## Free MT5 Indicator: 14-Day ADR Exhaustion & UTC Session Panel
+
+Download [`indicators/BOS_ADR_Session_Panel.mq5`](indicators/BOS_ADR_Session_Panel.mq5) to display live 14-day Average Daily Range (ADR) % consumed (`< 65%` Fresh, `65–74%` Caution, `>= 75%` Exhausted), live UTC session (`Asian`, `London`, `New York`), and real-time spread directly on any MetaTrader 5 chart.
 
 ## Disclaimer
 BOS Bridge provides automated trading software infrastructure and technical signal routing only, not financial or investment advice.
