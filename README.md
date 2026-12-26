@@ -8,6 +8,23 @@ Official Python SDK, TradingView Pine Script v5 webhook templates, and MetaTrade
 
 ---
 
+## Free MT5 Indicator: 14-Day ADR Exhaustion & UTC Session Panel
+
+Download **[`indicators/BOS_ADR_Session_Panel.mq5`](indicators/BOS_ADR_Session_Panel.mq5)** (zero-lag, open-source MQL5) to avoid chasing overextended Break of Structure moves once a pair has already consumed `>= 75%` of its 14-day Average Daily Range (ADR).
+
+![BOS 14-Day ADR Exhaustion & UTC Session Panel on MT5](indicators/BOS_ADR_Session_Panel.png)
+
+
+| Panel Metric | What It Shows Live on Your MT5 Chart |
+| :--- | :--- |
+| **14-Day ADR & Remaining Pips** | Real-time 14-day `D1` average range in pips, today's range consumed, and remaining pip room. |
+| **3-Stage Range Exhaustion Guard** | **Green (`< 65%`)**: Fresh range • **Amber (`65–74%`)**: Caution • **Red (`>= 75%`)**: Exhausted — avoid chasing. |
+| **Live UTC Session & Spread** | Active session (**Asian `00–07 UTC`**, **London `08–12 UTC`**, **New York `13–21 UTC`**) + live spread in points. |
+
+**Quick Install:** Copy `BOS_ADR_Session_Panel.mq5` into `MQL5\Indicators\`, right-click **Indicators → Refresh** in MT5 Navigator, and attach to any chart.
+
+---
+
 ## Key Capabilities
 
 * **One-Chart MT4 & MT5 Execution:** Drop `BOS_Follower_EA.ex4` (MT4) or `BOS_Follower_EA.ex5` (MT5) onto **one single chart** to trade and trail all 12 assets concurrently.
@@ -50,11 +67,6 @@ Full runnable examples are included in [`examples/python_client.py`](examples/py
 3. **Developer API Pro ($49 / 30 Days):** Unlock `/api/v1/*` REST endpoints (`300 req/min`), custom TradingView `POST /tv` webhook routing, and multi-account keys.
 
 
----
-
-## Free MT5 Indicator: 14-Day ADR Exhaustion & UTC Session Panel
-
-Download [`indicators/BOS_ADR_Session_Panel.mq5`](indicators/BOS_ADR_Session_Panel.mq5) to display live 14-day Average Daily Range (ADR) % consumed (`< 65%` Fresh, `65–74%` Caution, `>= 75%` Exhausted), live UTC session (`Asian`, `London`, `New York`), and real-time spread directly on any MetaTrader 5 chart.
 
 ## Disclaimer
 BOS Bridge provides automated trading software infrastructure and technical signal routing only, not financial or investment advice.
